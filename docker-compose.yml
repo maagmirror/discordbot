@@ -5,6 +5,11 @@ services:
     container_name: maggybot
     restart: unless-stopped
     init: true
+    # El DNS del host falló de forma intermitente ("Temporary failure in name
+    # resolution" contra youtube.com/googlevideo.com).
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
     environment:
       DISCORD_TOKEN: ${DISCORD_TOKEN:-}
       DISCORD_CLIENT_ID: ${DISCORD_CLIENT_ID:-}
@@ -15,6 +20,7 @@ services:
       YTDLP_PLAYER_CLIENTS: ${YTDLP_PLAYER_CLIENTS:-}
       YTDLP_COOKIES: ${YTDLP_COOKIES:-}
       YTDLP_EXTRA_ARGS: ${YTDLP_EXTRA_ARGS:-}
+      YTDLP_AUTOUPDATE: ${YTDLP_AUTOUPDATE:-}
       SPOTIFY_CLIENT_ID: ${SPOTIFY_CLIENT_ID:-}
       SPOTIFY_CLIENT_SECRET: ${SPOTIFY_CLIENT_SECRET:-}
     volumes:

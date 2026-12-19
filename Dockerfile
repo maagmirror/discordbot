@@ -28,7 +28,11 @@ RUN apt-get update \
 	&& apt-get install -y --no-install-recommends ca-certificates \
 	&& rm -rf /var/lib/apt/lists/*
 
-COPY --from=ytdlp /usr/local/bin/yt-dlp /usr/local/bin/yt-dlp
+# En una carpeta del usuario node para que "yt-dlp -U" (al arrancar el bot)
+# pueda reemplazar el binario: YouTube rompe las versiones viejas seguido.
+COPY --from=ytdlp --chown=node:node /usr/local/bin/yt-dlp /opt/yt-dlp/yt-dlp
+RUN chown node:node /opt/yt-dlp
+ENV PATH="/opt/yt-dlp:${PATH}"
 
 WORKDIR /app
 
